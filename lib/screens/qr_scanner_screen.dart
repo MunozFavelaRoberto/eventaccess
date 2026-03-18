@@ -98,13 +98,13 @@ class _QrScannerScreenState extends State<QrScannerScreen> with SingleTickerProv
       final Map<String, dynamic>? data = result['data'] as Map<String, dynamic>?;
       
       // Determinar si fue exitoso:
-      // is_checked_in = 1 → NO está checkeado pero no puede pasar
-      // is_checked_in = 0 → YA está checkeado y puede pasar
+      // is_checked_in = 0 → El ticket NO ha sido usado → puede pasar (hacer check-in)
+      // is_checked_in = 1 → El ticket YA fue usado → NO puede pasar (ya hizo check-in)
       bool isValid = false;
       if (data != null) {
         final isCheckedIn = data['is_checked_in'] as int? ?? 1;
-        // Si es 0, está checkeado → puede pasar
-        // Si es 1, no está checkeado → no puede pasar
+        // Si es 0 (no usado) → puede pasar
+        // Si es 1 (ya usado) → no puede pasar
         isValid = isCheckedIn == 0;
       }
       
