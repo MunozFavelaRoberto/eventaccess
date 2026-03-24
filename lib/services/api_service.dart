@@ -4,14 +4,13 @@ import 'package:http/http.dart' as http;
 import 'package:http/io_client.dart';
 
 class ApiService {
-  // Singleton pattern
   static final ApiService _instance = ApiService._internal();
   factory ApiService() => _instance;
   ApiService._internal();
 
   final http.Client _client = _createHttpClient();
 
-  // URL de la API real
+  // URL de la API
   static const String baseUrlApi = 'https://apideveventaccess.svr.com.mx/api';
   String get baseUrl => baseUrlApi;
 
@@ -186,7 +185,7 @@ class ApiService {
     }
   }
 
-  // Cerrar cliente (llamar al salir de la app)
+  // Cerrar cliente
   void dispose() {
     _client.close();
   }

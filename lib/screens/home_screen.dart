@@ -7,8 +7,6 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // no necesitamos datos del proveedor aquí
-
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.grey.shade700,

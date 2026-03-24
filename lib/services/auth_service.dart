@@ -5,18 +5,13 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:eventaccess/models/auth_response.dart';
 import 'package:eventaccess/services/api_service.dart';
 
-/// Servicio de autenticación que gestiona login, logout y persistencia de sesión
 class AuthService {
   final ApiService _apiService = ApiService();
-
-  // Session Persistence
 
   Future<void> saveLoginState() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool('isLoggedIn', true);
   }
-
-  // Authentication Methods
 
   Future<void> logout() async {
     final prefs = await SharedPreferences.getInstance();
@@ -61,7 +56,7 @@ class AuthService {
   // Rol requerido para acceder a la app móvil
   static const int requiredRoleId = 4;
 
-  /// Datos del usuario logueado
+  // Datos del usuario logueado
   int? _loggedUserId;
   String? _loggedUserFullName;
   String? _loggedUserEmail;
@@ -80,7 +75,7 @@ class AuthService {
       if (response != null) {
         final authResponse = AuthResponse.fromJson(response);
         
-        // Validar que el role_id sea 4 (usuario móvil)
+        // Validar role_id sea 4
         final userRoleId = authResponse.data.auth.user.roleId;
         if (userRoleId != requiredRoleId) {
           debugPrint('Login denegado: role_id $userRoleId no es válido para app móvil (requerido: $requiredRoleId)');

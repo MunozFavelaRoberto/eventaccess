@@ -77,7 +77,7 @@ class DataProvider extends ChangeNotifier {
     }
   }
 
-  /// Establecer usuario después de login exitoso (desde AuthService)
+  // Establecer usuario después de login exitoso (desde AuthService)
   void setUserFromLogin(int id, String fullName, String email) {
     _user = User(
       id: id,
@@ -151,7 +151,7 @@ class DataProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  // Método para establecer usuario manualmente
+  // Método para establecer usuario
   void setUser(User user) {
     _user = user;
     _isUnauthorized = false;
@@ -166,7 +166,7 @@ class DataProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Obtiene el ticket del usuario desde la API
+  // Obtiene el ticket del usuario desde la API
   Future<String?> fetchTicket() async {
     try {
       final token = await _authService?.getToken();

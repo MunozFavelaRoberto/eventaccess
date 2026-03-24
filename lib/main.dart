@@ -10,7 +10,6 @@ import 'package:eventaccess/screens/qr_scanner_screen.dart';
 import 'package:eventaccess/utils/app_routes.dart';
 
 Future<void> main() async {
-  // Necesario para que SharedPreferences funcione antes del runApp
   WidgetsFlutterBinding.ensureInitialized();
   final themeProvider = ThemeProvider();
   await themeProvider.loadTheme();
@@ -66,7 +65,7 @@ class EventAccessApp extends StatelessWidget {
   }
 }
 
-/// Wrapper que muestra pantalla de "No Autorizado" cuando es necesario
+//Wrapper de "No Autorizado"
 class _UnauthorizedWrapper extends StatelessWidget {
   final Widget child;
   const _UnauthorizedWrapper({required this.child});
@@ -75,10 +74,6 @@ class _UnauthorizedWrapper extends StatelessWidget {
   Widget build(BuildContext context) {
     // Verificar estado de autorización
     final dataProvider = context.watch<DataProvider>();
-    
-    // Solo mostrar pantalla de "No Autorizado" después de que:
-    // 1. Se haya intentado obtener los datos del usuario (hasAttemptedFetch)
-    // 2. Y el servidor haya rechazado la solicitud explícitamente
     if (dataProvider.hasAttemptedFetch && dataProvider.isUnauthorized) {
       return Scaffold(
         backgroundColor: Colors.grey.shade100,
@@ -95,7 +90,6 @@ class _UnauthorizedWrapper extends StatelessWidget {
         ),
       );
     }
-    
     return child;
   }
 }

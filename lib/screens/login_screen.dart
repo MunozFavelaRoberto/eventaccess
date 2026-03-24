@@ -110,8 +110,6 @@ class _LoginScreenState extends State<LoginScreen> {
     if (email.isNotEmpty && pass.isNotEmpty) {
       try {
         final response = await _authService.login(email, pass);
-        
-        // Delay obligatorio de 1 segundo para mostrar al usuario que su petición está siendo procesada
         await Future.delayed(const Duration(seconds: 1));
         
         if (response != null) {
@@ -126,7 +124,6 @@ class _LoginScreenState extends State<LoginScreen> {
           );
         }
       } catch (e) {
-        // Mostrar error genérico para no revelar detalles internos
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
@@ -177,7 +174,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       key: _formKey,
                       child: Column(
                         children: [
-                          // logo original en la parte superior
+                          // logo parte superior
                           Image.asset('assets/images/svr_logo.png', height: 100, width: 100),
                           const SizedBox(height: 40),
 

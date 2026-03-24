@@ -90,7 +90,6 @@ class _QrScannerScreenState extends State<QrScannerScreen> with SingleTickerProv
       final authToken = await _authService.getToken() ?? '';
       final result = await _apiService.checkinTicket(code, authToken);
       
-      // Delay obligatorio de 1 segundo para mostrar que se procesó
       await Future.delayed(const Duration(seconds: 1));
       
       // Obtener datos de la respuesta
@@ -147,7 +146,6 @@ class _QrScannerScreenState extends State<QrScannerScreen> with SingleTickerProv
       
       if (!mounted) return;
       
-      // Delay obligatorio de 1 segundo
       await Future.delayed(const Duration(seconds: 1));
       
       if (errorStr.contains('network') || errorStr.contains('socket') || errorStr.contains('conexión')) {

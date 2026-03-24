@@ -45,13 +45,13 @@ class AppDrawer extends StatelessWidget {
                     "Cerrar Sesión",
                   ),
                   onTap: () async {
-                    // 1. Guardar referencias antes del async
+                    //Guardar referencias antes del async
                     final navigator = Navigator.of(context);
                     final authService = Provider.of<AuthService>(context, listen: false);
                     final dataProvider = Provider.of<DataProvider>(context, listen: false);
                     final overlayState = Overlay.of(context);
                     
-                    // 2. Diálogo de confirmación
+                    //Diálogo de confirmación
                     final shouldLogout = await showDialog<bool>(
                       context: context,
                       builder: (BuildContext dialogContext) {
@@ -74,7 +74,7 @@ class AppDrawer extends StatelessWidget {
                     
                     if (shouldLogout != true) return;
                     
-                    // 3. Mostrar diálogo de cierre de sesión usando overlayState
+                    //Mostrar diálogo de cierre de sesión usando overlayState
                     final overlayEntry = OverlayEntry(
                       builder: (context) => PopScope(
                         canPop: false,
@@ -102,17 +102,16 @@ class AppDrawer extends StatelessWidget {
                     
                     overlayState.insert(overlayEntry);
                     
-                    // 4. Resetear estado de autorización
+                    //Resetear estado de autorización
                     dataProvider.resetUnauthorized();
                     
-                    // 5. Borrar estado de login
+                    //Borrar estado de login
                     await authService.logout();
 
-                    // Delay obligatorio de 1 segundo para mostrar feedback al usuario
                     await Future.delayed(const Duration(seconds: 1));
 
-                    // 6. Cerrar el diálogo de logout y volver al Login
-                    overlayEntry.remove(); // Cerrar el overlay de "Cerrando sesión..."
+                    //Cerrar el diálogo de logout y volver al Login
+                    overlayEntry.remove(); //Cerrar overlay de "Cerrando sesión..."
                     navigator.pushNamedAndRemoveUntil(AppRoutes.login, (route) => false);
                   },
                 ),

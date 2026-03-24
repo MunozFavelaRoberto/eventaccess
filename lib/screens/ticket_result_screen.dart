@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-/// Pantalla que muestra el resultado de la validación del ticket
-/// Se muestra en pantalla completa con un botón para regresar al escáner
 class TicketResultScreen extends StatefulWidget {
   final bool isValid;
   final String message;
